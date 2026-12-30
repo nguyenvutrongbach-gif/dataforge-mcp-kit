@@ -1,0 +1,58 @@
+{
+  "name": "DataForge B2B Lead Clean + Tech Stack & SSL/DMARC Enrichment",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/b123bg~dataset-merge-dedup/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer YOUR_APIFY_API_TOKEN" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"fileUrls\": [\"https://example.com/your-leads.csv\"],\n  \"dedupFields\": [\"_domain\"],\n  \"dedupMode\": \"mergeFields\",\n  \"extractDomain\": true,\n  \"classifyEmails\": true,\n  \"normalizePhones\": true,\n  \"addCompletenessScore\": true,\n  \"exportCsv\": true\n}"
+      },
+      "id": "step-dedup",
+      "name": "1. Clean & Deduplicate Leads ($0.04/1K)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 260]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/b123bg~website-tech-stack-detector/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer YOUR_APIFY_API_TOKEN" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"urls\": [\"{{ $json._domain }}\"],\n  \"checkDnsAndEmail\": true,\n  \"checkSslCertificate\": true,\n  \"extractB2bSignals\": true\n}"
+      },
+      "id": "step-tech",
+      "name": "2. Detect 370+ Techs, SSL & DMARC ($1/1K)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 260]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "1. Clean & Deduplicate Leads ($0.04/1K)", "type": "main", "index": 0 }]] },
+    "1. Clean & Deduplicate Leads ($0.04/1K)": { "main": [[{ "node": "2. Detect 370+ Techs, SSL & DMARC ($1/1K)", "type": "main", "index": 0 }]] }
+  },
+  "meta": { "templateCredsSetupCompleted": false }
+}

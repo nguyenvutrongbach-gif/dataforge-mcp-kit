@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "dev.pages.dataforge-tools/apify-suite",
+  "description": "5 ultra-lean Pay-Per-Event Apify Cloud APIs for AI agents: Dataset Dedup, 370+ Tech Stack/SSL/DMARC, 10-ATS Jobs, SEO/CWV/20-AI-Bot GEO Audit, and 2-Column PDF to Markdown & RAG Chunks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dataforge-tools.pages.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=b123bg/dataset-merge-dedup,b123bg/website-tech-stack-detector,b123bg/ats-career-jobs-scraper,b123bg/website-health-audit,b123bg/pdf-to-markdown"
+    }
+  ]
+}

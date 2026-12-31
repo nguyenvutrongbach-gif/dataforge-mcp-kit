@@ -5,6 +5,8 @@
 - **Interactive Browser Sandboxes & Free n8n Templates:** https://dataforge-tools.pages.dev/
 - **Direct Downloadable n8n Blueprints:** https://dataforge-tools.pages.dev/templates
 - **Official Apify Store Profile (5 Actors + 50 SEO Tasks):** https://apify.com/b123bg
+- **Turnkey AI Search (GEO) & Technical SEO Audit Service:** https://dataforge-tools.pages.dev/audit-service
+- **SitePulse Open Agentic Auditor & Community OAW Toolkit (MIT):** https://sitepulse-agentic.pages.dev/ ([GitHub](https://github.com/nguyenvutrongbach-gif/sitepulse-agentic))
 
 ---
 
